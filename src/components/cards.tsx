@@ -166,7 +166,7 @@ export function Avatar({ name, size = "md" }: { name: string; size?: "sm" | "md"
   );
 }
 
-export function PersonRow({ person, mine }: { person: Person; mine?: string[] }) {
+export function PersonRow({ person, mine }: { person: Person; mine?: string[] | undefined }) {
   const shared = sharedWith(mine, person.interests);
   return (
     <div className="flex items-start gap-4 border-t py-4 fade-in">
@@ -194,7 +194,7 @@ export function PersonRow({ person, mine }: { person: Person; mine?: string[] })
   );
 }
 
-export function PersonCard({ person, mine }: { person: Person; mine?: string[] }) {
+export function PersonCard({ person, mine }: { person: Person; mine?: string[] | undefined }) {
   const shared = sharedWith(mine, person.interests);
   return (
     <div className="w-44 shrink-0 rounded-md border bg-card p-4 fade-in">
