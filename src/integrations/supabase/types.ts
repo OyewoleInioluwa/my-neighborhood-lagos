@@ -14,13 +14,405 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      activities: {
+        Row: {
+          category: string
+          city_id: string
+          created_at: string
+          description: string
+          event_time: string
+          id: string
+          image_url: string | null
+          location: string
+          neighborhood: string
+          place_id: string | null
+          title: string
+        }
+        Insert: {
+          category: string
+          city_id: string
+          created_at?: string
+          description?: string
+          event_time: string
+          id?: string
+          image_url?: string | null
+          location: string
+          neighborhood: string
+          place_id?: string | null
+          title: string
+        }
+        Update: {
+          category?: string
+          city_id?: string
+          created_at?: string
+          description?: string
+          event_time?: string
+          id?: string
+          image_url?: string | null
+          location?: string
+          neighborhood?: string
+          place_id?: string | null
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "activities_city_id_fkey"
+            columns: ["city_id"]
+            isOneToOne: false
+            referencedRelation: "cities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "activities_place_id_fkey"
+            columns: ["place_id"]
+            isOneToOne: false
+            referencedRelation: "places"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      activity_interests: {
+        Row: {
+          activity_id: string
+          created_at: string
+          id: string
+          profile_id: string
+        }
+        Insert: {
+          activity_id: string
+          created_at?: string
+          id?: string
+          profile_id: string
+        }
+        Update: {
+          activity_id?: string
+          created_at?: string
+          id?: string
+          profile_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "activity_interests_activity_id_fkey"
+            columns: ["activity_id"]
+            isOneToOne: false
+            referencedRelation: "activities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "activity_interests_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cities: {
+        Row: {
+          country: string
+          created_at: string
+          id: string
+          name: string
+          slug: string
+        }
+        Insert: {
+          country: string
+          created_at?: string
+          id?: string
+          name: string
+          slug: string
+        }
+        Update: {
+          country?: string
+          created_at?: string
+          id?: string
+          name?: string
+          slug?: string
+        }
+        Relationships: []
+      }
+      interests: {
+        Row: {
+          id: string
+          name: string
+        }
+        Insert: {
+          id?: string
+          name: string
+        }
+        Update: {
+          id?: string
+          name?: string
+        }
+        Relationships: []
+      }
+      neighborhoods: {
+        Row: {
+          city_id: string
+          id: string
+          name: string
+        }
+        Insert: {
+          city_id: string
+          id?: string
+          name: string
+        }
+        Update: {
+          city_id?: string
+          id?: string
+          name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "neighborhoods_city_id_fkey"
+            columns: ["city_id"]
+            isOneToOne: false
+            referencedRelation: "cities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      place_interests: {
+        Row: {
+          created_at: string
+          id: string
+          place_id: string
+          profile_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          place_id: string
+          profile_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          place_id?: string
+          profile_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "place_interests_place_id_fkey"
+            columns: ["place_id"]
+            isOneToOne: false
+            referencedRelation: "places"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "place_interests_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      places: {
+        Row: {
+          category: string
+          city_id: string
+          created_at: string
+          description: string
+          id: string
+          image_url: string | null
+          latitude: number | null
+          location: string
+          longitude: number | null
+          name: string
+          neighborhood: string
+        }
+        Insert: {
+          category: string
+          city_id: string
+          created_at?: string
+          description?: string
+          id?: string
+          image_url?: string | null
+          latitude?: number | null
+          location: string
+          longitude?: number | null
+          name: string
+          neighborhood: string
+        }
+        Update: {
+          category?: string
+          city_id?: string
+          created_at?: string
+          description?: string
+          id?: string
+          image_url?: string | null
+          latitude?: number | null
+          location?: string
+          longitude?: number | null
+          name?: string
+          neighborhood?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "places_city_id_fkey"
+            columns: ["city_id"]
+            isOneToOne: false
+            referencedRelation: "cities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profile_interests: {
+        Row: {
+          id: string
+          interest_id: string
+          profile_id: string
+        }
+        Insert: {
+          id?: string
+          interest_id: string
+          profile_id: string
+        }
+        Update: {
+          id?: string
+          interest_id?: string
+          profile_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "profile_interests_interest_id_fkey"
+            columns: ["interest_id"]
+            isOneToOne: false
+            referencedRelation: "interests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "profile_interests_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          bio: string | null
+          city_id: string | null
+          created_at: string
+          id: string
+          name: string
+          neighborhood: string | null
+          onboarded: boolean
+          user_id: string | null
+        }
+        Insert: {
+          avatar_url?: string | null
+          bio?: string | null
+          city_id?: string | null
+          created_at?: string
+          id?: string
+          name?: string
+          neighborhood?: string | null
+          onboarded?: boolean
+          user_id?: string | null
+        }
+        Update: {
+          avatar_url?: string | null
+          bio?: string | null
+          city_id?: string | null
+          created_at?: string
+          id?: string
+          name?: string
+          neighborhood?: string | null
+          onboarded?: boolean
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "profiles_city_id_fkey"
+            columns: ["city_id"]
+            isOneToOne: false
+            referencedRelation: "cities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      saved_activities: {
+        Row: {
+          activity_id: string
+          created_at: string
+          id: string
+          profile_id: string
+        }
+        Insert: {
+          activity_id: string
+          created_at?: string
+          id?: string
+          profile_id: string
+        }
+        Update: {
+          activity_id?: string
+          created_at?: string
+          id?: string
+          profile_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "saved_activities_activity_id_fkey"
+            columns: ["activity_id"]
+            isOneToOne: false
+            referencedRelation: "activities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "saved_activities_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      saved_places: {
+        Row: {
+          created_at: string
+          id: string
+          place_id: string
+          profile_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          place_id: string
+          profile_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          place_id?: string
+          profile_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "saved_places_place_id_fkey"
+            columns: ["place_id"]
+            isOneToOne: false
+            referencedRelation: "places"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "saved_places_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      my_profile_id: { Args: never; Returns: string }
     }
     Enums: {
       [_ in never]: never
