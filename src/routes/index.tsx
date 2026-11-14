@@ -14,6 +14,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Find something worth doing in Lagos. Find people who want to do it too." },
       { property: "og:title", content: "My Neighborhood — Find something worth doing" },
       { property: "og:description", content: "Discover activities and places around you, and the people interested in them." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (

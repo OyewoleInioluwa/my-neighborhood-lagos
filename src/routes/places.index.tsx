@@ -11,6 +11,8 @@ export const Route = createFileRoute("/places/")({
       { name: "description", content: "A city guide to galleries, parks, hubs and green spaces worth visiting in Lagos." },
       { property: "og:title", content: "Places worth visiting — My Neighborhood" },
       { property: "og:description", content: "A city guide to galleries, parks, hubs and green spaces in Lagos." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (

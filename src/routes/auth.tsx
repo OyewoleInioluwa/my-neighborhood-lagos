@@ -11,6 +11,8 @@ export const Route = createFileRoute("/auth")({
       { name: "description", content: "Join My Neighborhood: find something worth doing, and people who want to do it too." },
       { property: "og:title", content: "Join My Neighborhood" },
       { property: "og:description", content: "Find something worth doing. Find people who want to do it too." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: AuthPage,

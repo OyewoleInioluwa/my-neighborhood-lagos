@@ -11,6 +11,8 @@ export const Route = createFileRoute("/profile")({
       { name: "description", content: "Your neighborhood, your interests, and what you're up to." },
       { property: "og:title", content: "Your profile — My Neighborhood" },
       { property: "og:description", content: "Your neighborhood, your interests, and what you're up to." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (

@@ -11,6 +11,8 @@ export const Route = createFileRoute("/people")({
       { name: "description", content: "People you might enjoy doing things with, grouped by what you're both into." },
       { property: "og:title", content: "People exploring around you — My Neighborhood" },
       { property: "og:description", content: "People you might enjoy doing things with, based on shared interests." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (

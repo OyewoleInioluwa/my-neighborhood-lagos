@@ -14,6 +14,8 @@ export const Route = createFileRoute("/places/$id")({
       { name: "description", content: "What it is, what's on, and who's interested in going." },
       { property: "og:title", content: "Place — My Neighborhood" },
       { property: "og:description", content: "What it is, what's on, and who's interested in going." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (

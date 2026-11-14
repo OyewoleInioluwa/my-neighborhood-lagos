@@ -11,6 +11,8 @@ export const Route = createFileRoute("/activities/")({
       { name: "description", content: "Walks, open mics, runs and workshops happening around Lagos this week." },
       { property: "og:title", content: "Activities this week — My Neighborhood" },
       { property: "og:description", content: "Walks, open mics, runs and workshops happening around Lagos this week." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (

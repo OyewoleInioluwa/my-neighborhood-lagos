@@ -11,6 +11,8 @@ export const Route = createFileRoute("/saved")({
       { name: "description", content: "Activities and places you've saved for later." },
       { property: "og:title", content: "Saved — My Neighborhood" },
       { property: "og:description", content: "Activities and places you've saved for later." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (

@@ -14,6 +14,8 @@ export const Route = createFileRoute("/onboarding")({
       { name: "description", content: "Tell us where you are and what you're into." },
       { property: "og:title", content: "Get started — My Neighborhood" },
       { property: "og:description", content: "Tell us where you are and what you're into." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Onboarding,
